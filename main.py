@@ -2,7 +2,9 @@
 """Entry for make.fun bounty: The One-Sentence Debugging Rule.
 
 Sealed gate (RULES.txt): /output/entry.txt must be 1-200 chars, one line.
-Verified locally: file written, one line, stdout identical.
+Revised: entry.txt now holds the line with no trailing newline, so the
+file length is exactly the line length. Prints the same line to stdout.
+Standard library only.
 """
 
 import os
@@ -13,7 +15,7 @@ LINE = "When a bug only appears sometimes, stop guessing: reproduce it once on p
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(LINE)
     print(LINE)
 
 
